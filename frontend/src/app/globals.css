@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Brand Greens (4-tier system) === */
+  --color-sb-green: #006241;
+  --color-sb-accent: #00754A;
+  --color-sb-house: #1E3932;
+  --color-sb-uplift: #2b5148;
+  --color-sb-light: #d4e9e2;
+
+  /* === Gold (Rewards only) === */
+  --color-sb-gold: #cba258;
+  --color-sb-gold-light: #dfc49d;
+  --color-sb-gold-lightest: #faf6ee;
+
+  /* === Surface & Background === */
+  --color-sb-canvas: #f2f0eb;
+  --color-sb-ceramic: #edebe9;
+  --color-sb-cool: #f9f9f9;
+
+  /* === Text Colors === */
+  --color-black-87: rgba(0, 0, 0, 0.87);
+  --color-black-58: rgba(0, 0, 0, 0.58);
+  --color-white-70: rgba(255, 255, 255, 0.70);
+
+  /* === Semantic === */
+  --color-sb-red: #c82014;
+  --color-sb-yellow: #fbbc05;
+}
+
+/* =============================================
+   BASE STYLES
+   ============================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+/* Stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+.stagger-children > *:nth-child(9) { animation-delay: 480ms; }
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2f0eb;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 50px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+/* =============================================
+   SKELETON LOADER
+   ============================================= */
+
+.skeleton {
+  background: linear-gradient(90deg, #edebe9 25%, #f2f0eb 50%, #edebe9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+}

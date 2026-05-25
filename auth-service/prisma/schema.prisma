@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  PENJUAL
+  USER
+}
+
+model User {
+  id         String   @id @default(uuid())
+  name       String
+  email      String   @unique
+  password   String
+  role       Role     @default(USER)
+  phone      String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  storeImage String?
+  standId    String?
+  stand      Stand?   @relation("StandSellers", fields: [standId], references: [id])
+  bankName   String?
+  bankAccount String?
+  bankHolder String?
+
+  orders       Order[]  @relation("BuyerOrders")
+  menus        Menu[]   @relation("SellerMenus")
+  sellerOrders Order[]  @relation("SellerOrders")
+}
+
+model Menu {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  price       Int
+  image       String?
+  category    String?
+  isAvailable Boolean  @default(true)
+  sellerId    String
+  seller      User     @relation("SellerMenus", fields: [sellerId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id          String      @id @default(uuid())
+  buyerId     String
+  buyer       User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+  sellerId    String
+  seller      User        @relation("SellerOrders", fields: [sellerId], references: [id])
+  totalAmount Int
+  status      String      @default("PENDING")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  items       OrderItem[]
+  payment     Payment?
+}
+
+model OrderItem {
+  id       String @id @default(uuid())
+  orderId  String
+  order    Order  @relation(fields: [orderId], references: [id])
+  menuId   String
+  menu     Menu   @relation(fields: [menuId], references: [id])
+  quantity Int
+  price    Int
+}
+
+model Payment {
+  id              String   @id @default(uuid())
+  orderId         String   @unique
+  order           Order    @relation(fields: [orderId], references: [id])
+  midtransOrderId String   @unique
+  snapToken       String?
+  paymentMethod   String?
+  status          String   @default("PENDING")
+  amount          Int
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Stand {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  image       String?
+  isAvailable Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sellers     User[]   @relation("StandSellers")
+}
